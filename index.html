@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crustoria — Artisanal Pizza</title>
+  <meta name="description" content="Crustoria is an artisanal wood-fired pizza website with menu ordering, checkout, reservation, location, about, and user profile pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="signin" class="auth-view view is-active" aria-labelledby="signin-title">
+      <div class="signin-media">
+        <img src="assets/about-hero.jpg" alt="Fresh pizza with basil near a stone oven" />
+        <div class="signin-copy">
+          <p class="eyebrow light">Welcome to the hearth</p>
+          <h1>Welcome to our <span>artisan table.</span></h1>
+          <p>Every slice tells a story of heritage, fire, and artisanal mastery.</p>
+        </div>
+      </div>
+
+      <div class="signin-panel">
+        
+        <form id="loginForm" class="auth-card">
+          <div>
+            <h2 id="signin-title">Welcome Back</h2>
+            <p class="muted uppercase">Please enter your details</p>
+          </div>
+
+          <label>
+            Username
+            <input id="loginUsername" autocomplete="username" type="text" placeholder="pengguna atau admin" required />
+          </label>
+
+          <label>
+            Password
+            <div class="password-wrap">
+              <input id="loginPassword" autocomplete="current-password" type="password" placeholder="pengguna atau admin" required />
+              <button type="button" class="text-button" id="togglePassword">Show</button>
+            </div>
+          </label>
+
+          <div class="auth-row">
+            <label class="check-row"><input type="checkbox" checked /> Remember me</label>
+            <button type="button" class="link-button" data-toast="Password demo: pengguna / admin">Forgot?</button>
+          </div>
+
+          <button class="primary full" type="submit">Sign In to Crustoria</button>
+
+          <div class="demo-login">
+            <span>Demo accounts</span>
+            <button type="button" data-fill-login="pengguna">User: pengguna</button>
+            <button type="button" data-fill-login="admin">Admin: admin</button>
+          </div>
+        </form>
+        <p class="signup-note">New to the kitchen? <button class="link-button" data-toast="Registration demo is available from the user profile page.">Join the Crustoria</button></p>
+      </div>
+    </section>
+
+    <header class="site-header" id="siteHeader" hidden>
+      <a class="brand" href="#home" data-page="home">Crustoria</a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button data-page="home">Home</button>
+        <button data-page="menu">Menu</button>
+        <button data-page="location">Locations</button>
+        <button data-page="craft">Craft</button>
+        <button data-page="about">About Us</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearch" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="openCart" aria-label="Open cart">
+          <span id="cartCount">0</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7h13l-1.2 7.3a2 2 0 0 1-2 1.7H9.2a2 2 0 0 1-2-1.7L5.8 5.6A2 2 0 0 0 3.8 4H3"/><path d="M9 20h.01M17 20h.01"/></svg>
+        </button>
+        <button class="profile-pill" id="profileButton" data-page="profile">Profile</button>
+        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent" hidden>
+      <section id="home" class="view page-view">
+        <div class="hero section-grid">
+          <div class="hero-copy">
+            <h1>Your favorite pizzas,<br><span>just a click away!</span></h1>
+            <p>Hot & fresh pizza, delivered fast from our slow-fired atelier.</p>
+            <div class="hero-actions">
+              <button class="primary" data-page="menu">Order Now</button>
+              <button class="outline" data-page="menu">View Menu</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Animated pepperoni pizza">
+            <div class="hero-pizza-orbit">
+              <img class="hero-pizza-img" src="assets/hero-pizza-round.png" alt="Pepperoni pizza" />
+            </div>
+          </div>
+        </div>
+
+        <section class="deals-section">
+          <div class="section-grid compact">
+            <div>
+              <div class="section-title-row left">
+                <h2>Today's Best Deals</h2>
+                <span>Limited Offer</span>
+              </div>
+              <p>Hurry! These deals are fresh out of the oven — only for today.</p>
+              <div class="deal-list">
+                <article class="deal-item">
+                  <div>
+                    <small>Offer 1</small>
+                    <strong>Classic Margherita</strong>
+                    <span>Buy One, Get One Fresh!</span>
+                  </div>
+                  <button data-add="Margherita Deluxe">Order Now</button>
+                </article>
+                <article class="deal-item highlighted">
+                  <div>
+                    <small>Combo Deal</small>
+                    <strong>Large Pepperoni + 2 Drinks</strong>
+                    <span class="deal-price"><del>22.99</del> 14.99 BYN</span>
+                  </div>
+                  <button data-add="Classic Pepperoni">Claim Offer</button>
+                </article>
+              </div>
+            </div>
+            <div class="deal-art">
+              <img src="assets/pizza-pepperoni.jpg" alt="Pizza deal" />
+              <span>DEAL</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="craft-preview content-section">
+          <div class="section-heading center">
+            <h2>The Art of the Craft</h2>
+            <p>Step into our artisanal atelier and compose your masterpiece from the finest ingredients.</p>
+          </div>
+          <button class="image-banner" data-page="craft" aria-label="Open craft page">
+            <img src="assets/pizza-country.jpg" alt="Artisanal pizza in kitchen" />
+            <span>Artisanal Experience</span>
+            <strong>The Masterpiece Series</strong>
+          </button>
+        </section>
+
+        <section class="master-section section-grid content-section">
+          <div>
+            <h2>Crafted by Masters,<br>Delivered with Heart</h2>
+            <p>At Crustoria, every pizza is a labor of love. We combine time-honored artisanal techniques with the freshest locally-sourced ingredients to create a symphony of flavor that arrives piping hot at your door.</p>
+            <button class="text-link" data-page="about">Learn More About Our Story →</button>
+          </div>
+          <div class="tilt-card">
+            <img src="assets/chef.jpg" alt="Chef crafting pizza" />
+            <span>Est. 1994</span>
+          </div>
+        </section>
+
+        <section class="delivery-section content-section">
+          <h2>From Our Oven to Your Door in 30 Minutes!</h2>
+          <div class="delivery-grid">
+            <div class="scooter-path">
+              <img class="scooter-img" src="assets/scooter-clean.png" alt="Crustoria delivery scooter" />
+            </div>
+            <div class="delivery-points">
+              <article><span>↯</span><strong>Fast Delivery</strong><p>Your pizza reaches you in 30 minutes or less, guaranteed fresh and hot.</p></article>
+              <article><span>✓</span><strong>100% Fresh Ingredients</strong><p>We source locally to ensure every topping is at peak flavor.</p></article>
+              <article><span>◎</span><strong>Track Your Order in Real-Time</strong><p>Watch your pizza's journey from the oven to your doorstep.</p></article>
+              <button class="text-link" data-page="checkout">How It Works →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="reviews-section content-section">
+          <h2>What Our Customers Say</h2>
+          <div class="reviews-grid">
+            <article><div class="avatar">JT</div><strong>Jason T.</strong><p>“The Pepperoni Feast is hands down the best pizza I have ever had.”</p></article>
+            <article><div class="avatar">ML</div><strong>Mike L.</strong><p>“I love how customizable the pizzas are here.”</p></article>
+            <article><div class="avatar">ER</div><strong>Emily R.</strong><p>“Fresh, hot, and bursting with flavor.”</p></article>
+            <article><div class="avatar">SM</div><strong>Sarah M.</strong><p>“Delivery is quick and the crust is perfect.”</p></article>
+          </div>
+        </section>
+      </section>
+
+      <section id="menu" class="view page-view">
+        <section class="menu-hero">
+          <p class="eyebrow">Artisanal Selection</p>
+          <h1 id="menuTitle">Our Sourdough Menu</h1>
+          <p id="menuIntro">Each crust is cold-fermented for 72 hours, resulting in a complex flavor and airy texture that defines the Crustoria experience.</p>
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+            <button class="menu-tab active" data-category="pizza" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c6.7 1.5 11.8 6.7 15.5 15.5-6-1.1-11.9-2.8-17-5.9A20 20 0 0 1 4 4.5Z"/><path d="M9 11h.01M12.8 14.5h.01M15.5 18h.01"/></svg>
+              <span>Pizza</span>
+            </button>
+            <button class="menu-tab" data-category="drink" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z"/><path d="M12 14v7M9 21h6"/></svg>
+              <span>Drinks</span>
+            </button>
+          </div>
+        </section>
+        <section class="menu-grid" id="menuGrid" aria-live="polite"></section>
+        <div class="center-action"><button class="outline" id="exploreCollection">Explore Full Collection</button></div>
+      </section>
+
+      <section id="checkout" class="view page-view checkout-view">
+        <div class="checkout-wrap">
+          <div class="checkout-main">
+            <p class="breadcrumbs">Menu › Checkout</p>
+            <h1>Complete Your Order</h1>
+            <p class="muted">Secure your artisanal meal from Crustoria in just two simple steps.</p>
+            <div class="steps"><span class="active">1 Delivery</span><span>2 Payment</span></div>
+
+            <form id="checkoutForm" class="checkout-form">
+              <section class="form-card active-card">
+                <div class="form-title"><span class="form-icon" aria-hidden="true">Delivery</span><div><h2>1. Delivery Details</h2><p>Where should we send your Crustoria order?</p></div></div>
+                <div class="form-grid two">
+                  <label>Full Name<input required id="checkoutName" type="text" placeholder="e.g. Aria Mahardika"></label>
+                  <label>Phone Number<input required type="tel" placeholder="+62 812-3456-7890"></label>
+                </div>
+                <label>Delivery Address (Malang Area)<input required type="text" placeholder="Jl. Ijen No. 12, Malang, East Java"></label>
+                <label>Delivery Instructions (Optional)<textarea rows="4" placeholder="Drop at the front desk or ring the bell twice..."></textarea></label>
+              </section>
+
+              <section class="form-card">
+                <div class="form-title"><span class="form-icon" aria-hidden="true">Card</span><div><h2>2. Payment Method</h2><p>Choose the payment option you want to use.</p></div></div>
+                <div class="payment-options">
+                  <label class="payment-option selected"><input name="payment" type="radio" value="card" checked><span class="radio-ui" aria-hidden="true"></span><span class="payment-copy"><strong>Credit or Debit Card</strong><small>Visa • Mastercard</small></span></label>
+                  <label class="payment-option"><input name="payment" type="radio" value="wallet"><span class="radio-ui" aria-hidden="true"></span><span class="payment-copy"><strong>Digital Wallet</strong><small>GoPay, OVO, ShopeePay</small></span></label>
+                  <label class="payment-option"><input name="payment" type="radio" value="cod"><span class="radio-ui" aria-hidden="true"></span><span class="payment-copy"><strong>Cash on Delivery</strong><small>Pay when your pizza arrives.</small></span></label>
+                </div>
+              </section>
+            </form>
+          </div>
+
+          <aside class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="summaryItems" class="summary-items"></div>
+            <div class="summary-line"><span>Subtotal</span><strong id="subtotalText">0 BYN</strong></div>
+            <div class="summary-line"><span>Delivery Fee</span><strong>5.00 BYN</strong></div>
+            <div class="summary-line"><span>Service Charge</span><strong>2.00 BYN</strong></div>
+            <div class="summary-line total"><span>Total Amount</span><strong id="totalText">0 BYN</strong></div>
+            <button class="primary full" id="placeOrder">Place Order →</button>
+            <small>Secure SSL Encrypted</small>
+          </aside>
+        </div>
+      </section>
+
+      <section id="location" class="view page-view">
+        <section class="location-hero hero-bg">
+          <img src="assets/atelier-room.jpg" alt="Crustoria dining room" />
+          <div>
+            <p class="eyebrow light">Now Seating in Malang</p>
+            <h1>The Art of<br><em>Slow-Fired</em> Perfection</h1>
+            <p>Discover our second atelier in the misty highlands of East Java. Where Neapolitan tradition meets local architectural heritage.</p>
+            <button class="primary light-btn" data-scroll="#visitBlock">Explore The Atelier</button>
+            <button class="outline light-outline" data-page="menu">View Menu</button>
+          </div>
+          <aside>Location<br><strong>Central Ijen District</strong></aside>
+        </section>
+
+        <section id="visitBlock" class="location-info section-grid content-section">
+          <div>
+            <p class="eyebrow">Visit Us</p>
+            <h2>A Sanctuary of Sourdough & Stone</h2>
+            <div class="info-stack">
+              <article><strong>Address</strong><p>Jl. Besar Ijen No. 12, Klojen<br>Kota Malang, Jawa Timur 65119</p></article>
+              <article><strong>Operating Hours</strong><p>Daily: 11:00 AM — 11:00 PM<br><em>Weekend Brunch: From 9:00 AM</em></p></article>
+              <article><strong>Connect</strong><p>+62 341 555 889<br>hello@crustoria.com</p></article>
+            </div>
+          </div>
+          <div class="location-card-img"><img src="assets/location-main.jpg" alt="Pizza and drinks at Crustoria"></div>
+        </section>
+
+        <section class="gallery-section content-section">
+          <div class="section-title-row">
+            <div><h2>Crafted for Quiet Luxury</h2><p>Where raw copper meets soft linens, and the scent of wood-smoke fills the air.</p></div>
+            <button class="text-link" id="openGallery">View Full Gallery →</button>
+          </div>
+          <div class="masonry-gallery">
+            <img class="tall" src="assets/pizza-kitchen.jpg" alt="Wood-fired oven">
+            <img src="assets/atelier-room.jpg" alt="Dining room">
+            <img src="assets/drink-espresso.jpg" alt="Espresso machine">
+            <img src="assets/drink-wine.jpg" alt="Wine pairing">
+          </div>
+        </section>
+      </section>
+
+      <section id="craft" class="view page-view">
+        <section class="craft-hero hero-bg">
+          <img src="assets/location-main.jpg" alt="Pizza table by candlelight" />
+          <div>
+            <p class="badge-light">Exclusive Workshop</p>
+            <h1>The Art of Craft:<br>Your Private Pizza Date</h1>
+            <p>Rediscover connection through the ancient ritual of dough and fire. A tactile, multi-sensory journey into the heart of artisanal pizzamaking.</p>
+            <button class="primary light-btn" data-scroll="#reserveFormSection">Reserve Experience</button>
+            <button class="outline light-outline" data-scroll="#ritualBlock">Learn The Craft</button>
+          </div>
+        </section>
+
+        <section id="ritualBlock" class="ritual-section section-grid content-section">
+          <div class="image-card"><img src="assets/dough.jpg" alt="Chef shaping dough"></div>
+          <div>
+            <h2>The 'Self-Made' Ritual</h2>
+            <p>More than a cooking class, our Pizza Date is a choreographed dance of craftsmanship. Guided by our master pizzaiolo, you will master the tactile language of sourdough.</p>
+            <div class="feature-card"><strong>Elasticity & Soul</strong><p>Learn the delicate technique of stretching our 72-hour fermented sourdough by hand.</p></div>
+            <div class="feature-card"><strong>Artisanal Toppings</strong><p>Curate your creation with hand-stretched mozzarella, heirloom tomatoes, and wood-foraged herbs.</p></div>
+          </div>
+        </section>
+
+        <section class="workshop-section content-section">
+          <div>
+            <p class="eyebrow light">The Atelier Series</p>
+            <h2>Master Pizzaiolo<br><em>Experience</em></h2>
+            <p>An all-inclusive evening of culinary discovery, curated for true connoisseurs in our private flagship atelier.</p>
+            <img src="assets/ingredients.jpg" alt="Italian ingredients" />
+          </div>
+          <aside class="workshop-card">
+            <div><span>The Complete Workshop</span><strong>185</strong><small>per guest</small></div>
+            <ul>
+              <li>Vintage Welcome</li><li>Private Tuition</li><li>Intimate Palette</li><li>Atelier Memento</li>
+            </ul>
+            <p>Extremely limited availability</p>
+          </aside>
+        </section>
+
+        <section id="reserveFormSection" class="reserve-section content-section">
+          <div class="reserve-copy">
+            <p class="eyebrow">Custom Pizza Reservation</p>
+            <h2>Reserve a table, then build your own pizza.</h2>
+            <p>Choose your preferred visit time, select the pizza size, dough, sauce, cheese, and toppings you love. Our chef will prepare it fresh in the stone oven when you arrive.</p>
+            <ul>
+              <li>Chef-guided custom pizza experience</li>
+              <li>Private table for dine-in guests</li>
+              <li>Fresh toppings prepared before your session</li>
+            </ul>
+          </div>
+          <form id="reserveForm" class="reservation-form">
+            <div class="form-grid two">
+              <label>Select Date<input required type="date"></label>
+              <label>Preferred Time<select required><option>18:00 — Sunset Session</option><option>19:30 — Dinner Session</option><option>21:00 — Late Fire Session</option></select></label>
+            </div>
+            <div class="form-grid two">
+              <label>Your Name<input required type="text" placeholder="e.g. Pengguna Crustoria"></label>
+              <label>Number of Guests<select required><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select></label>
+            </div>
+            <div class="choice-group" data-choice-group="size"><span>Pizza Size</span><button type="button" class="selected">Medium</button><button type="button">Large</button><button type="button">Family</button></div>
+            <div class="form-grid two">
+              <label>Dough<select><option>72-hour sourdough</option><option>Thin Neapolitan</option><option>Whole wheat crust</option></select></label>
+              <label>Sauce<select><option>San Marzano tomato</option><option>White garlic cream</option><option>Pesto basil</option></select></label>
+            </div>
+            <label>Toppings<textarea rows="3" placeholder="Example: mozzarella, basil, mushroom, shrimp, extra olives..."></textarea></label>
+            <label>Special Occasion<textarea rows="3" placeholder="Birthday, anniversary, dietary notes..."></textarea></label>
+            <button class="primary full" type="submit">Confirm Reservation</button>
+          </form>
+        </section>
+
+        <section class="craft-photo-row content-section"><img src="assets/location-main.jpg" alt="Pizza table"><img src="assets/dough.jpg" alt="Dough stretching"></section>
+      </section>
+
+      <section id="about" class="view page-view">
+        <section class="about-hero hero-bg">
+          <img src="assets/about-hero.jpg" alt="Pizza with candlelight" />
+          <div class="centered-hero-copy">
+            <p class="eyebrow light">Established MMXVIII</p>
+            <h1>The Soul of the Flame</h1>
+            <p>An odyssey of fire, flour, and absolute intentionality. Welcome to the atelier of artisanal pizza.</p>
+          </div>
+        </section>
+
+        <section class="heritage-section section-grid content-section">
+          <div>
+            <p class="eyebrow">The Narrative</p>
+            <h2>The Atelier's Heritage</h2>
+            <p>Born from a singular obsession: to elevate the humble pizza into a masterpiece of culinary art. Our journey began in a candlelit kitchen where the only guides were the crackle of oak wood and the scent of leavening dough.</p>
+            <blockquote>“We stripped away the noise to find the essence — the perfect pull, the precise char, the absolute balance.”</blockquote>
+          </div>
+          <div class="stacked-images"><img src="assets/dough.jpg" alt="Hands preparing dough"><img src="assets/ingredients.jpg" alt="Fresh ingredients"></div>
+        </section>
+
+        <section class="essence-band content-section">
+          <p class="eyebrow light">Brand Essence</p>
+          <blockquote>“Luxury is not in the excess, but in the precision of the simple.”</blockquote>
+          <div><span><strong>72h</strong>Slow Fermentation</span><span><strong>800°</strong>Oak-Fired Ovens</span><span><strong>100%</strong>Organic Sourcing</span></div>
+        </section>
+
+        <section class="curator-section section-grid content-section">
+          <img src="assets/chef.jpg" alt="Chef Marco Rossi">
+          <div>
+            <p class="eyebrow">The Hands of The Craft</p>
+            <h2>The Curators</h2>
+            <p><em>Master Pizzaiolo</em></p>
+            <h3>Chef Marco Rossi</h3>
+            <p>Trained in the historic quarters of Naples, Marco brings two decades of lineage to our atelier. His philosophy is one of profound patience — understanding that the dough is a living entity that requires respect before it grants perfection.</p>
+            <blockquote>“The fire doesn’t just cook the pizza; it soul-searches the ingredients.”</blockquote>
+          </div>
+        </section>
+      </section>
+
+      <section id="profile" class="view page-view profile-view">
+        <section class="profile-top">
+          <div class="profile-avatar"><img id="profileAvatar" src="assets/profile-user.jpg" alt="Profile avatar"><button id="editAvatar" aria-label="Change profile photo">✎</button><input id="avatarInput" type="file" accept="image/*" hidden></div>
+          <div>
+            <p class="eyebrow" id="memberSince">Established Member Since 2022</p>
+            <h1 id="profileName">Pengguna Crustoria</h1>
+            <p id="profileEmail">pengguna@crustoria.demo</p>
+            <button class="primary" id="accountManagement">Account Management</button>
+            <button class="outline" id="logoutBtn">Log Out</button>
+          </div>
+        </section>
+
+        <section id="userProfileContent" class="profile-grid">
+          <aside class="member-cards">
+            <article class="loyalty-card"><h2>The Reserve Club</h2><small>Loyalty Accumulation</small><strong>2,450</strong><span>Points</span><div class="gold-pill">Gold Tier</div><button class="outline" data-toast="Member benefits opened.">View Member Benefits</button></article>
+            <article class="patron-card"><h2>Artisan Patronage</h2><p>Extend an exclusive invitation to your inner circle. Earn 500 Reserve points upon their first wood-fired encounter.</p><button data-toast="Concierge invitation copied.">Invite Concierge Link</button></article>
+          </aside>
+          <div class="chronology">
+            <div class="section-title-row"><div><h2>Order Chronology</h2><p>Your curated history of artisanal selections</p></div><div><button class="outline small" id="filterOrders">Filter</button><button class="outline small" id="exportOrders">Export</button></div></div>
+            <div id="orderHistory" class="order-history"></div>
+          </div>
+        </section>
+
+        <section id="adminProfileContent" class="admin-dashboard" hidden>
+          <section class="admin-hero-panel">
+            <div class="admin-hero-copy">
+              <p class="eyebrow">Admin Dashboard</p>
+              <h2>Crustoria Operations Center</h2>
+              <p>Control orders, reservations, inventory, and customer traffic from one polished dashboard designed for fast decision making.</p>
+              <div class="admin-shortcuts" role="tablist" aria-label="Admin shortcuts">
+                <button type="button" class="admin-chip is-active" data-admin-scroll="#adminOverview">Overview</button>
+                <button type="button" class="admin-chip" data-admin-scroll="#adminOrdersPanel">Orders</button>
+                <button type="button" class="admin-chip" data-admin-scroll="#adminReservationsPanel">Reservations</button>
+                <button type="button" class="admin-chip" data-admin-scroll="#adminInventoryPanel">Inventory</button>
+              </div>
+            </div>
+            <div class="admin-status-wrap">
+              <div class="admin-live-badge"><span></span> Live Store</div>
+              <div class="admin-mini-note">
+                <strong>Peak Hour</strong>
+                <span>19:00 – 21:00</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="adminOverview" class="admin-cards">
+            <article class="admin-stat-card">
+              <span>Total Orders</span>
+              <strong id="adminTotalOrdersOld">128</strong>
+              <small>+14 orders today</small>
+            </article>
+            <article class="admin-stat-card">
+              <span>Revenue</span>
+              <strong id="adminRevenueValue">4,820 BYN</strong>
+              <small>Weekly estimate</small>
+            </article>
+            <article class="admin-stat-card">
+              <span>Reservations</span>
+              <strong id="adminReservationValue">18</strong>
+              <small>Upcoming this week</small>
+            </article>
+            <article class="admin-stat-card">
+              <span>Limited Stock</span>
+              <strong id="adminStockValue">03</strong>
+              <small>Items need attention</small>
+            </article>
+          </section>
+
+          <section class="admin-dashboard-grid">
+            <div class="admin-main-column">
+              <section class="admin-panel admin-performance-panel">
+                <div class="section-title-row">
+                  <div>
+                    <h2>Sales Performance</h2>
+                    <p>Interactive overview of current store activity.</p>
+                  </div>
+                  <div class="admin-filter-group" role="group" aria-label="Sales filter">
+                    <button type="button" class="is-active" data-admin-period="today">Today</button>
+                    <button type="button" data-admin-period="week">Week</button>
+                    <button type="button" data-admin-period="month">Month</button>
+                  </div>
+                </div>
+                <div class="admin-chart-wrap">
+                  <div class="admin-chart" id="adminChart"></div>
+                  <div class="admin-chart-legend">
+                    <span><i></i> Completed orders</span>
+                    <strong id="adminChartSummary">Average 26 orders / hour</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section id="adminOrdersPanel" class="admin-panel admin-orders-panel">
+                <div class="section-title-row">
+                  <div>
+                    <h2>Recent Orders</h2>
+                    <p>Track latest customer purchases and fulfillment status.</p>
+                  </div>
+                  <button id="adminViewAllOrders" class="outline small" type="button">View all</button>
+                </div>
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminOrdersTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <aside class="admin-side-column">
+              <section class="admin-panel admin-actions-panel">
+                <div class="section-title-row left">
+                  <div>
+                    <h2>Quick Actions</h2>
+                    <p>Useful tools to demonstrate admin interactivity.</p>
+                  </div>
+                </div>
+                <div class="admin-action-grid">
+                  <button id="adminRefreshMenuOld" class="primary" type="button">Refresh Menu Data</button>
+                  <button id="adminExportReportOld" class="outline" type="button">Export Daily Report</button>
+                  <button id="adminOpenOrdersOld" class="outline" type="button">Open Order Queue</button>
+                  <button id="adminCheckStockOld" class="outline" type="button">Check Inventory</button>
+                </div>
+              </section>
+
+              <section id="adminReservationsPanel" class="admin-panel admin-reservation-panel">
+                <div class="section-title-row left">
+                  <div>
+                    <h2>Upcoming Reservations</h2>
+                    <p>Important dine-in bookings arriving soon.</p>
+                  </div>
+                </div>
+                <div id="adminReservationList" class="admin-reservation-list"></div>
+              </section>
+
+              <section id="adminInventoryPanel" class="admin-panel admin-inventory-panel">
+                <div class="section-title-row left">
+                  <div>
+                    <h2>Inventory Status</h2>
+                    <p>Priority ingredients that need monitoring.</p>
+                  </div>
+                </div>
+                <div id="adminInventoryList" class="admin-inventory-list"></div>
+              </section>
+            </aside>
+          </section>
+        </section>
+      </section>
+
+      <section id="admin" class="view page-view admin-view">
+        <section class="admin-hero-panel">
+          <div class="admin-hero-copy">
+            <p class="eyebrow">Admin Dashboard</p>
+            <h1>Crustoria Operations Center</h1>
+            <p>Kelola pesanan, reservasi, stok menu, dan aktivitas pelanggan dari satu dashboard yang rapi dan interaktif.</p>
+            <div class="admin-shortcuts" role="group" aria-label="Admin shortcuts">
+              <button type="button" class="admin-chip is-active" data-admin-scroll="#adminOverview">Overview</button>
+              <button type="button" class="admin-chip" data-admin-scroll="#adminOrdersPanel">Orders</button>
+              <button type="button" class="admin-chip" data-admin-scroll="#adminReservationsPanel">Reservations</button>
+              <button type="button" class="admin-chip" data-admin-scroll="#adminInventoryPanel">Inventory</button>
+            </div>
+          </div>
+          <aside class="admin-status-wrap">
+            <div class="admin-live-badge"><span></span> Live Store</div>
+            <div class="admin-mini-note">
+              <strong>Peak Hour</strong>
+              <span>19:00 – 21:00</span>
+            </div>
+            <button id="adminLogoutBtn" class="admin-logout-btn" type="button">Log Out</button>
+          </aside>
+        </section>
+
+        <section id="adminOverview" class="admin-cards">
+          <article class="admin-stat-card"><span>Total Orders</span><strong id="adminTotalOrders">128</strong><small>+14 orders today</small></article>
+          <article class="admin-stat-card"><span>Revenue</span><strong id="adminRevenueValue">4,820 BYN</strong><small>Weekly estimate</small></article>
+          <article class="admin-stat-card"><span>Reservations</span><strong id="adminReservationValue">18</strong><small>Upcoming this week</small></article>
+          <article class="admin-stat-card"><span>Limited Stock</span><strong id="adminStockValue">03</strong><small>Items need attention</small></article>
+        </section>
+
+        <section class="admin-dashboard-grid">
+          <div class="admin-main-column">
+            <section class="admin-panel admin-performance-panel">
+              <div class="section-title-row">
+                <div>
+                  <h2>Sales Performance</h2>
+                  <p>Interactive overview of current store activity.</p>
+                </div>
+                <div class="admin-filter-group" role="group" aria-label="Sales filter">
+                  <button type="button" class="is-active" data-admin-period="today">Today</button>
+                  <button type="button" data-admin-period="week">Week</button>
+                  <button type="button" data-admin-period="month">Month</button>
+                </div>
+              </div>
+              <div class="admin-chart-wrap">
+                <div class="admin-chart" id="adminChart"></div>
+                <div class="admin-chart-legend">
+                  <span><i></i> Completed orders</span>
+                  <strong id="adminChartSummary">Average 26 orders / hour</strong>
+                </div>
+              </div>
+            </section>
+
+            <section id="adminOrdersPanel" class="admin-panel admin-orders-panel">
+              <div class="section-title-row">
+                <div>
+                  <h2>Recent Orders</h2>
+                  <p>Track latest customer purchases and fulfillment status.</p>
+                </div>
+                <button id="adminViewAllOrders" class="outline small" type="button">View all</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminOrdersTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <aside class="admin-side-column">
+            <section class="admin-panel admin-actions-panel">
+              <h2>Quick Actions</h2>
+              <p>Tools demo ini bisa diklik untuk menunjukkan interaktivitas dashboard admin.</p>
+              <div class="admin-action-grid">
+                <button id="adminRefreshMenuOld" class="primary" type="button">Refresh Menu Data</button>
+                <button id="adminExportReportOld" class="outline" type="button">Export Daily Report</button>
+                <button id="adminOpenOrdersOld" class="outline" type="button">Open Order Queue</button>
+                <button id="adminCheckStockOld" class="outline" type="button">Check Inventory</button>
+              </div>
+            </section>
+
+            <section id="adminReservationsPanel" class="admin-panel admin-reservation-panel">
+              <h2>Upcoming Reservations</h2>
+              <p>Important dine-in bookings arriving soon.</p>
+              <div id="adminReservationList" class="admin-reservation-list"></div>
+            </section>
+
+            <section id="adminInventoryPanel" class="admin-panel admin-inventory-panel">
+              <h2>Inventory Status</h2>
+              <p>Priority ingredients that need monitoring.</p>
+              <div id="adminInventoryList" class="admin-inventory-list"></div>
+            </section>
+          </aside>
+        </section>
+      </section>
+
+    </main>
+
+    <footer class="site-footer" id="siteFooter" hidden>
+      <div>
+        <h2>Crustoria</h2>
+        <p>Artisanal wood-fired pizza, crafted with passion and a 72-hour slow fermentation process for the perfect sourdough crust.</p>
+      </div>
+      <nav>
+        <h3>Navigation</h3>
+        <button data-page="home">Home</button>
+        <button data-page="menu">Menu</button>
+        <button data-page="location">Locations</button>
+        <button data-page="craft">How It Works</button>
+      </nav>
+      <nav>
+        <h3>Company</h3>
+        <button data-page="about">About Us</button>
+        <button data-toast="Privacy Policy demo page.">Privacy Policy</button>
+        <button data-toast="Terms of Service demo page.">Terms of Service</button>
+      </nav>
+      <form id="newsletterForm">
+        <h3>Stay Updated</h3>
+        <label class="newsletter-input"><input required type="email" placeholder="Email address"><button>→</button></label>
+      </form>
+      <div class="footer-bottom"><span>© 2024 Crustoria. Crafted for connoisseurs.</span><span>Privacy Policy &nbsp; Terms of Service</span></div>
+    </footer>
+
+    <nav class="bottom-nav" id="bottomNav" hidden aria-label="Mobile navigation">
+      <button data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3Z"/></svg><span>Home</span></button>
+      <button data-page="menu"><svg viewBox="0 0 24 24"><path d="M4 4.5c6.7 1.5 11.8 6.7 15.5 15.5-6-1.1-11.9-2.8-17-5.9A20 20 0 0 1 4 4.5Z"/></svg><span>Menu</span></button>
+      <button data-page="location"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.6 7-11a7 7 0 1 0-14 0c0 6.4 7 11 7 11Z"/><path d="M12 10.5h.01"/></svg><span>Locations</span></button>
+      <button data-page="profile"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+    </nav>
+
+    <div id="mobileDrawer" class="drawer" hidden>
+      <div class="drawer-card">
+        <div class="drawer-head"><strong>Crustoria</strong><button id="closeMobileMenu">×</button></div>
+        <button data-page="home">Home</button>
+        <button data-page="menu">Menu</button>
+        <button data-page="location">Locations</button>
+        <button data-page="craft">Craft</button>
+        <button data-page="about">About Us</button>
+        <button data-page="checkout">Checkout</button>
+        <button data-page="profile">Profile</button>
+      </div>
+    </div>
+
+    <div id="searchModal" class="modal" hidden>
+      <div class="modal-card search-card">
+        <div class="modal-head"><h2>Search Crustoria</h2><button data-close-modal="searchModal">×</button></div>
+        <input id="searchInput" type="search" placeholder="Search pizza, drinks, reservation, location..." />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+
+    <div id="cartDrawer" class="modal side-modal" hidden>
+      <div class="modal-card cart-panel">
+        <div class="modal-head"><h2>Your Cart</h2><button data-close-modal="cartDrawer">×</button></div>
+        <div id="cartDrawerItems" class="summary-items"></div>
+        <div class="summary-line total"><span>Total</span><strong id="drawerTotal">0 BYN</strong></div>
+        <button class="primary full" data-page="checkout" data-close-modal="cartDrawer">Checkout</button>
+      </div>
+    </div>
+
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
